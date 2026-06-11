@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-orbitron), sans-serif;
+  --font-mono: var(--font-rajdhani), monospace;
+}
+
+:root {
+  --background: #030303;
+  --foreground: #ffffff;
+  --cyan: #00f3ff;
+  --magenta: #ff0055;
+  --yellow: #ffe600;
+  --purple: #bd00ff;
+  --green: #39ff14;
+  --grid-color: rgba(0, 243, 255, 0.04);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── Premium Scrollbar ─────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #030303;
+  border-left: 1px solid rgba(0, 243, 255, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--magenta);
+  box-shadow: 0 0 10px var(--magenta);
+}
+
+/* ─── Font Utilities ───────────────────────────── */
+.font-display { font-family: var(--font-orbitron), sans-serif; }
+.font-body    { font-family: var(--font-rajdhani), sans-serif; }
+
+/* ─── Neon Cyber Glows ───────────────────────────── */
+.glow-cyan {
+  text-shadow: 0 0 5px var(--cyan), 0 0 15px rgba(0, 243, 255, 0.6);
+}
+.glow-magenta {
+  text-shadow: 0 0 5px var(--magenta), 0 0 15px rgba(255, 0, 85, 0.6);
+}
+.glow-yellow {
+  text-shadow: 0 0 5px var(--yellow), 0 0 15px rgba(255, 230, 0, 0.6);
+}
+.glow-green {
+  text-shadow: 0 0 5px var(--green), 0 0 15px rgba(57, 255, 20, 0.6);
+}
+
+.box-glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.25), inset 0 0 10px rgba(0, 243, 255, 0.1);
+}
+.box-glow-magenta {
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.25), inset 0 0 10px rgba(255, 0, 85, 0.1);
+}
+
+/* ─── Cyber Tech Grid Backgrounds ───────────────── */
+.hud-grid {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hud-grid-dots {
+  background-image: radial-gradient(rgba(0, 243, 255, 0.15) 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+/* ─── Holographic Scanline Overlay ───────────────── */
+.scanlines-overlay {
+  position: relative;
+}
+.scanlines-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ─── Sweeping Laser Scanner ─────────────────────── */
+.laser-scanner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation: laser-sweep 4s linear infinite;
+  box-shadow: 0 0 8px var(--cyan);
+  z-index: 5;
+  pointer-events: none;
+}
+@keyframes laser-sweep {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ─── Cybernetic Brackets & Borders ───────────────── */
+.cyber-card {
+  position: relative;
+  background: rgba(4, 5, 8, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 243, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  transition: all 0.3s ease;
+}
+.cyber-card::before, .cyber-card::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--cyan);
+  border-style: solid;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.cyber-card::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.cyber-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+.cyber-card:hover {
+  border-color: rgba(0, 243, 255, 0.45);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+}
+.cyber-card:hover::before, .cyber-card:hover::after {
+  width: 16px;
+  height: 16px;
+}
+
+/* Magenta variant */
+.cyber-card-magenta {
+  border-color: rgba(255, 0, 85, 0.15);
+}
+.cyber-card-magenta::before, .cyber-card-magenta::after {
+  border-color: var(--magenta);
+}
+.cyber-card-magenta:hover {
+  border-color: rgba(255, 0, 85, 0.45);
+  box-shadow: 0 0 20px rgba(255, 0, 85, 0.15);
+}
+
+/* ─── RGB Chromatic Glitch Animation ──────────────── */
+.cyber-glitch {
+  position: relative;
+}
+.cyber-glitch::before, .cyber-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+}
+.cyber-glitch::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--magenta);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim-1 5s infinite linear alternate-reverse;
+}
+.cyber-glitch::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--cyan);
+  clip: rect(85px, 450px, 140px, 0);
+  animation: glitch-anim-2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip: rect(20px, 9999px, 50px, 0); }
+  10% { clip: rect(80px, 9999px, 5px, 0); }
+  20% { clip: rect(100px, 9999px, 85px, 0); }
+  30% { clip: rect(10px, 9999px, 35px, 0); }
+  40% { clip: rect(60px, 9999px, 110px, 0); }
+  50% { clip: rect(5px, 9999px, 95px, 0); }
+  60% { clip: rect(115px, 9999px, 40px, 0); }
+  70% { clip: rect(45px, 9999px, 130px, 0); }
+  80% { clip: rect(90px, 9999px, 15px, 0); }
+  90% { clip: rect(135px, 9999px, 75px, 0); }
+  100% { clip: rect(30px, 9999px, 105px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(70px, 9999px, 105px, 0); }
+  10% { clip: rect(12px, 9999px, 85px, 0); }
+  20% { clip: rect(95px, 9999px, 35px, 0); }
+  30% { clip: rect(40px, 9999px, 120px, 0); }
+  40% { clip: rect(110px, 9999px, 15px, 0); }
+  50% { clip: rect(50px, 9999px, 90px, 0); }
+  60% { clip: rect(5px, 9999px, 135px, 0); }
+  70% { clip: rect(80px, 9999px, 25px, 0); }
+  80% { clip: rect(130px, 9999px, 60px, 0); }
+  90% { clip: rect(20px, 9999px, 100px, 0); }
+  100% { clip: rect(115px, 9999px, 45px, 0); }
+}
+
+/* Flicker effect */
+.cyber-flicker {
+  animation: flicker 4s infinite;
+}
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+    filter: none;
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 1px rgba(0, 243, 255, 0.5));
+  }
+}
